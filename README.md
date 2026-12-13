@@ -5,9 +5,11 @@
 在 Rove / TVBox 里添加直播源时填下面任意一个地址，加一次就行，源会自动换新：
 
 - 国内台（央视/卫视/地方/港澳台）：
-  - `https://cdn.jsdelivr.net/gh/houzhiwei071-png/live-sources@main/output/cn.m3u`
+  - `https://gh-proxy.com/https://raw.githubusercontent.com/houzhiwei071-png/live-sources/main/output/cn.m3u`（更新最快）
+  - `https://cdn.jsdelivr.net/gh/houzhiwei071-png/live-sources@main/output/cn.m3u`（缓存最长约 12 小时）
   - `https://raw.githubusercontent.com/houzhiwei071-png/live-sources/main/output/cn.m3u`
 - 全球各国总表（按国家分组）：
+  - `https://gh-proxy.com/https://raw.githubusercontent.com/houzhiwei071-png/live-sources/main/output/index.country.m3u`
   - `https://cdn.jsdelivr.net/gh/houzhiwei071-png/live-sources@main/output/index.country.m3u`
   - `https://raw.githubusercontent.com/houzhiwei071-png/live-sources/main/output/index.country.m3u`
 - 单个国家：把 `cn.m3u` 换成国家代码，如美国 `us.m3u`、日本 `jp.m3u`、英国 `uk.m3u`
