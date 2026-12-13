@@ -382,15 +382,25 @@ def slug(label: str, code: str) -> str:
     return s or "other"
 
 
+def _natural_key(name: str):
+    return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", name)]
+
+
 def _category_key(ch: Channel):
     cat = ch.category or ch.country_label
     order = CATEGORY_ORDER.index(cat) if cat in CATEGORY_ORDER else len(CATEGORY_ORDER)
     rank = {"ok": 0, "unchecked": 0, "blocked": 1, "dead": 2}[ch.status]
-    return (order, cat, rank, ch.latency_ms if ch.latency_ms >= 0 else 10**9)
+    # tsfile 线音频多为 MP2（实测 8/10），Rove 等播放器默认不选/解不了要手动点音轨；
+    # gitv/gslb//live/ 线音频多为 AAC。同台线路把 tsfile 排后面，默认线就有声。
+    audio_penalty = 1 if "tsfile" in ch.url else 0
+    return (order, cat, _natural_key(ch.name), audio_penalty, rank,
+            ch.latency_ms if ch.latency_ms >= 0 else 10**9)
 
 
 EPG_URL = "https://live.fanmingming.cn/e.xml"
-LOGO_BASE = "https://live.fanmingming.cn/tv"
+# 台标走 jsDelivr 镜像：fanmingming 原域名在部分网络/播放器里加载不出来，
+# jsDelivr 与订阅链接同域名，能拉到源就能拉到台标
+LOGO_BASE = "https://cdn.jsdelivr.net/gh/fanmingming/live@main/tv"
 
 
 def cn_tvg_id(name: str) -> str:
