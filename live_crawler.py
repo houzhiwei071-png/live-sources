@@ -183,6 +183,23 @@ CATEGORY_ORDER = ["央视", "卫视", "港澳台", "地方", "新闻", "体育",
                   "电视剧", "少儿", "动画", "纪录片", "音乐", "综合", "其他"]
 
 
+def normalize_name(name: str) -> str:
+    """统一台名，让同一台的多条线路同名，播放器里才能换线：
+    CCTV1 / CCTV-1综合 / CCTV-1 (720p) / CCTV-1 HD -> CCTV-1
+    湖南卫视高清 / 湖南卫视 HD -> 湖南卫视"""
+    n = (name or "").strip()
+    n = re.sub(r"\s*[\(\[【][^\)\]】]*[\)\]】]\s*$", "", n)      # 去尾部 (720p) [Geo-blocked]
+    m = re.match(r"(?i)^CCTV[-\s]?(\d+\+?|4K|8K)(.*)$", n)
+    if m:
+        suffix = m.group(2).strip(" -")
+        # CCTV-4 欧洲/美洲是不同信号，保留；综合/财经等栏目名去掉
+        if suffix in ("欧洲", "美洲", "中文国际"):
+            return f"CCTV-{m.group(1).upper()}{suffix}"
+        return f"CCTV-{m.group(1).upper()}"
+    n = re.sub(r"\s*(HD|高清|标清|超清|蓝光)$", "", n, flags=re.I)
+    return n.strip()
+
+
 def normalize_category(category: str) -> str:
     # 去掉分组名开头的 emoji/符号，如「📡卫视频道」「☘️浙江频道」
     cat = re.sub(r"^[^\w\u4e00-\u9fff]+", "", category or "").strip()
@@ -221,7 +238,7 @@ def parse_m3u(text: str, country_code: str = "") -> list:
                 label = COUNTRIES[code][1] if code in COUNTRIES else (group or "其他")
                 category = ""
             pending = Channel(
-                name=name or "未命名", url="", country_code=code,
+                name=normalize_name(name) or "未命名", url="", country_code=code,
                 country_label=label, category=normalize_category(category),
                 logo=attrs.get("tvg-logo", ""), tvg_id=attrs.get("tvg-id", ""),
             )
