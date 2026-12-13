@@ -237,9 +237,16 @@ def parse_m3u(text: str, country_code: str = "") -> list:
                 code = EN_TO_CODE.get(group.lower(), "")
                 label = COUNTRIES[code][1] if code in COUNTRIES else (group or "其他")
                 category = ""
+            name = normalize_name(name)
+            category = normalize_category(category)
+            # 纠正种子源分组错误：卫视台不进央视组，CCTV 不进卫视组
+            if name.endswith("卫视") and category == "央视":
+                category = "卫视"
+            elif name.startswith("CCTV") and category == "卫视":
+                category = "央视"
             pending = Channel(
-                name=normalize_name(name) or "未命名", url="", country_code=code,
-                country_label=label, category=normalize_category(category),
+                name=name or "未命名", url="", country_code=code,
+                country_label=label, category=category,
                 logo=attrs.get("tvg-logo", ""), tvg_id=attrs.get("tvg-id", ""),
             )
         elif line.startswith("#EXTVLCOPT:") and pending is not None:
@@ -382,18 +389,45 @@ def _category_key(ch: Channel):
     return (order, cat, rank, ch.latency_ms if ch.latency_ms >= 0 else 10**9)
 
 
-def write_m3u(path: Path, channels: list, group_by_country: bool = True):
+EPG_URL = "https://live.fanmingming.cn/e.xml"
+LOGO_BASE = "https://live.fanmingming.cn/tv"
+
+
+def cn_tvg_id(name: str) -> str:
+    """节目单 id：EPG 里央视写作 CCTV1（无横线），卫视用台名。"""
+    m = re.match(r"^CCTV-(\d+\+?|4K|8K)(.*)$", name)
+    if m:
+        return f"CCTV{m.group(1)}{m.group(2)}"
+    return name
+
+
+def cn_logo(name: str, fallback: str) -> str:
+    """台标换彩色版：种子源自带的多是白字台标，浅色界面上看不见。
+    fanmingming 台标库央视/卫视都有彩色版（凤凰卫视没有，保留原台标）。"""
+    if re.match(r"^CCTV-\d", name) or re.match(r"^CCTV-(4K|8K)", name):
+        return f"{LOGO_BASE}/{cn_tvg_id(name)}.png"
+    if name.endswith("卫视") and name != "凤凰卫视":
+        return f"{LOGO_BASE}/{name}.png"
+    return fallback
+
+
+def write_m3u(path: Path, channels: list, group_by_country: bool = True,
+              epg: bool = False):
     if not group_by_country:
         channels = sorted(channels, key=_category_key)
-    lines = ["#EXTM3U"]
+    lines = [f'#EXTM3U x-tvg-url="{EPG_URL}"' if epg else "#EXTM3U"]
     for ch in channels:
         # 单国文件按分类分组（央视/卫视/地方…），全球总表按国家分组
         group = ch.country_label if group_by_country else (ch.category or ch.country_label)
         name = ch.name
         if ch.status == "blocked":
             name += " [可能地域锁]"
+        tvg_id, logo = ch.tvg_id, ch.logo
+        if ch.country_code == "cn":
+            tvg_id = cn_tvg_id(ch.name)
+            logo = cn_logo(ch.name, ch.logo)
         lines.append(
-            f'#EXTINF:-1 tvg-id="{ch.tvg_id}" tvg-logo="{ch.logo}" '
+            f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-logo="{logo}" '
             f'group-title="{group}",{name}')
         if ch.referrer:
             lines.append(f"#EXTVLCOPT:http-referrer={ch.referrer}")
@@ -543,9 +577,10 @@ def main() -> int:
 
     for label, chans in sorted(by_country.items(), key=lambda kv: -len(kv[1])):
         name = slug(label, chans[0].country_code)
-        write_m3u(out / f"{name}.m3u", chans, group_by_country=False)
+        write_m3u(out / f"{name}.m3u", chans, group_by_country=False,
+                  epg=(name == "cn"))
         write_txt_grouped(out / f"{name}.txt", chans)
-    write_m3u(out / "index.country.m3u", alive)          # 全球总表，按国家分组
+    write_m3u(out / "index.country.m3u", alive, epg=True)  # 全球总表，按国家分组
     write_txt(out / "index.txt", by_country)             # TVBox txt 总表
     if dead:
         write_m3u(out / "dead.m3u", dead)
