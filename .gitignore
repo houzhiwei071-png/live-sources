@@ -1,0 +1,7 @@
+__pycache__/
+output-cn/
+output-checked/
+output/report.json
+output/*.txt
+!output/cn.txt
+!output/index.txt

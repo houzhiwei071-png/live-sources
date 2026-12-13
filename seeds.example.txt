@@ -1,0 +1,4 @@
+# 种子清单：一行一个 m3u 地址或本地文件路径，# 开头是注释
+# 用法：python3 live_crawler.py --seeds-file seeds.example.txt
+# 下面这行是 iptv-org 全球总表（按国家分组），与默认种子相同，仅作示例
+https://iptv-org.github.io/iptv/index.country.m3u
