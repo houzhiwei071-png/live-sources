@@ -545,9 +545,10 @@ def main() -> int:
             print(f"  ! 抓取失败（{type(e).__name__}: {e}），跳过")
             continue
         # 剔除伪频道（更新时间）和付费分组
-        # 4K8K频道分组用户实机全线 404（2026-12-20），整组剔除
+        # 4K8K频道分组用户实机全线 404（2026-12-20），整组剔除；
+        # 咪咕分组（第三方中转域名）用户实机全线转圈、云机抽测 403/超时，同剔除
         chans = [c for c in chans if "更新时间" not in c.category
-                 and c.category != "4K8K频道"
+                 and c.category not in ("4K8K频道", "咪咕央视", "咪咕赛事")
                  and (args.keep_paid or "付费" not in c.category)
                  and (args.keep_multicast
                       or not c.url.lower().startswith(("rtp://", "udp://")))]
