@@ -270,7 +270,8 @@ def parse_m3u(text: str, country_code: str = "") -> list:
         elif pending is not None:
             pending.url = line
             # 实测真 4K（3840x2160）的线路单独成组，台名补 4K 后缀与普通线区分
-            if any(k in line for k in ("qing.mgtv.com", "hebtv.com/live/live101",
+            if any(k in line for k in ("hlsal-ldvt.qing.mgtv.com", "HNWSZGST",
+                                       "hebtv.com/live/live101",
                                        "hebtv.com:443/live/live101", "csztv4k")):
                 if not pending.name.upper().endswith("4K"):
                     pending.name += "4K"
