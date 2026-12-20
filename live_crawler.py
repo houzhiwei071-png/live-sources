@@ -548,7 +548,8 @@ def main() -> int:
         # 4K8K频道分组用户实机全线 404（2026-12-20），整组剔除；
         # 咪咕分组（第三方中转域名）用户实机全线转圈、云机抽测 403/超时，同剔除
         chans = [c for c in chans if "更新时间" not in c.category
-                 and c.category not in ("4K8K频道", "咪咕央视", "咪咕赛事")
+                 and c.category not in ("4K8K频道", "咪咕央视", "咪咕赛事",
+                                        "备用频道")
                  and not c.name.startswith("咪咕")
                  and "HNWSZGST" not in c.url
                  and (args.keep_paid or "付费" not in c.category)
