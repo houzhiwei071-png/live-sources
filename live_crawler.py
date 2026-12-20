@@ -549,6 +549,7 @@ def main() -> int:
         # 咪咕分组（第三方中转域名）用户实机全线转圈、云机抽测 403/超时，同剔除
         chans = [c for c in chans if "更新时间" not in c.category
                  and c.category not in ("4K8K频道", "咪咕央视", "咪咕赛事")
+                 and not c.name.startswith("咪咕")
                  and (args.keep_paid or "付费" not in c.category)
                  and (args.keep_multicast
                       or not c.url.lower().startswith(("rtp://", "udp://")))]
