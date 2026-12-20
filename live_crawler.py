@@ -275,6 +275,8 @@ def parse_m3u(text: str, country_code: str = "") -> list:
                                        "hebtv.com:443/live/live101", "csztv4k")):
                 if not pending.name.upper().endswith("4K"):
                     pending.name += "4K"
+                if pending.name == "河北4K":
+                    pending.name = "河北卫视4K"
                 pending.category = "真4K频道"
             channels.append(pending)
             pending = None
