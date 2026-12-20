@@ -270,8 +270,8 @@ def parse_m3u(text: str, country_code: str = "") -> list:
         elif pending is not None:
             pending.url = line
             # 实测真 4K（3840x2160）的线路单独成组，台名补 4K 后缀与普通线区分
-            if any(k in line for k in ("hlsal-ldvt.qing.mgtv.com", "HNWSZGST",
-                                       "hebtv.com/live/live101",
+            # 湖南卫视 mgtv 线虽 3840 但码率仅约 0.7Mbps，画面糊成马赛克，不入真4K
+            if any(k in line for k in ("hebtv.com/live/live101",
                                        "hebtv.com:443/live/live101", "csztv4k")):
                 if not pending.name.upper().endswith("4K"):
                     pending.name += "4K"
@@ -550,6 +550,7 @@ def main() -> int:
         chans = [c for c in chans if "更新时间" not in c.category
                  and c.category not in ("4K8K频道", "咪咕央视", "咪咕赛事")
                  and not c.name.startswith("咪咕")
+                 and "HNWSZGST" not in c.url
                  and (args.keep_paid or "付费" not in c.category)
                  and (args.keep_multicast
                       or not c.url.lower().startswith(("rtp://", "udp://")))]
