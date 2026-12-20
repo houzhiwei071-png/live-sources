@@ -118,7 +118,7 @@ https://183.giatvcdn.com/ssh101/ssh101/ctv8hd/playlist.m3u8
 https://host.streamingnation.live/p/3588/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="CromTV.do@SD" tvg-logo="https://i.imgur.com/jk1lkOV.png" group-title="多米尼加",CromTV (1080p)
 https://fox.hostlagarto.com:8081/cromtv/tracks-v1a1/mono.m3u8
-#EXTINF:-1 tvg-id="CutupuTV.do@HD" tvg-logo="https://imgur.com/a/k8rUQlm.jpg" group-title="多米尼加",Cutupu TV (720p)
+#EXTINF:-1 tvg-id="CutupuTV.do@HD" tvg-logo="https://i.imgur.com/vUWxvYw.jpeg" group-title="多米尼加",Cutupu TV (720p)
 #EXTVLCOPT:http-referrer=https://gplayer.hiesoft.net/
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/81.0.4044.138 Safari/537.36
 https://stream.hiesoft.net/memfs/8607424b-0de3-487c-852a-61bcf8136701.m3u8
