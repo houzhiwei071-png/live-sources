@@ -44,6 +44,9 @@ COUNTRY_SEED = "https://iptv-org.github.io/iptv/countries/{code}.m3u"
 # 国内直播种子源（2026-12-14 实测：能抓、条数、最近更新、抽样验活）
 # iptv-org 的中国台只有 164 条且偏地方台，国内台主要靠这几个社区源补：
 CN_SEEDS = [
+    # zyq1120/iptv-4k：真 4K（3840x2160）频道，作者每日 ffprobe 验证；
+    # 2026-12-20 实测湖南卫视(mgtv HEVC)/河北卫视均为 3840x2160
+    "https://raw.githubusercontent.com/zyq1120/iptv-4k/main/4k.m3u",
     # best-fan/iptv-sources：501 条，每日自动采集验证，2026-12-12 更新，央视+卫视
     "https://raw.githubusercontent.com/best-fan/iptv-sources/master/cn_all.m3u8",
     # suxuang/myIPTV：1226 条，2026-12-10 更新，央视/卫视/地方/港澳台/咪咕都有
@@ -179,7 +182,7 @@ CATEGORY_ALIAS = {
     "Lifestyle": "生活", "Series": "电视剧", "Animation": "动画",
     "Comedy": "喜剧", "Culture": "文化", "Science": "科技",
 }
-CATEGORY_ORDER = ["央视", "卫视", "港澳台", "地方", "新闻", "体育", "电影",
+CATEGORY_ORDER = ["央视", "卫视", "真4K频道", "4K频道", "港澳台", "地方", "新闻", "体育", "电影",
                   "电视剧", "少儿", "动画", "纪录片", "音乐", "综合", "其他"]
 
 
@@ -266,6 +269,12 @@ def parse_m3u(text: str, country_code: str = "") -> list:
             continue
         elif pending is not None:
             pending.url = line
+            # 实测真 4K（3840x2160）的线路单独成组，台名补 4K 后缀与普通线区分
+            if any(k in line for k in ("qing.mgtv.com", "hebtv.com/live/live101",
+                                       "hebtv.com:443/live/live101", "csztv4k")):
+                if not pending.name.upper().endswith("4K"):
+                    pending.name += "4K"
+                pending.category = "真4K频道"
             channels.append(pending)
             pending = None
     return channels
@@ -535,7 +544,9 @@ def main() -> int:
             print(f"  ! 抓取失败（{type(e).__name__}: {e}），跳过")
             continue
         # 剔除伪频道（更新时间）和付费分组
+        # 4K8K频道分组用户实机全线 404（2026-12-20），整组剔除
         chans = [c for c in chans if "更新时间" not in c.category
+                 and c.category != "4K8K频道"
                  and (args.keep_paid or "付费" not in c.category)
                  and (args.keep_multicast
                       or not c.url.lower().startswith(("rtp://", "udp://")))]
