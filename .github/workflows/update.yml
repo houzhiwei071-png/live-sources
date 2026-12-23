@@ -2,7 +2,11 @@ name: 自动更新直播源
 
 on:
   schedule:
-    # 每天北京时间约 04:12（UTC 20:12）；GitHub 定时可能延迟几分钟
+    # 双班次：北京时间约 01:37 先跑一班，04:12 再补一班。
+    # GitHub 定时排队连着三天延迟数小时（12-21 到 07:29、12-22 到 10:06、
+    # 12-23 早 8 点仍未到）；两班都延迟也很难同时拖过早上。
+    # 防重复：当天已有自动更新提交时，后一班直接跳过，不重复爬、不重复提交。
+    - cron: "37 17 * * *"
     - cron: "12 20 * * *"
   workflow_dispatch:
 
@@ -20,14 +24,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 今天已更新则跳过（防双班次重复）
+        id: guard
+        run: |
+          today=$(TZ=Asia/Shanghai date +%F)
+          last=$(git log -1 --format=%s)
+          echo "today=$today last=$last"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$last" = "自动更新直播源 $today" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "今天已更新，本班跳过"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
 
       - name: 爬取并生成源
+        if: steps.guard.outputs.skip != 'true'
         run: python3 live_crawler.py --no-check --out output
 
       - name: 条数检查（太少说明种子大面积失败，保留旧版不提交）
+        if: steps.guard.outputs.skip != 'true'
         run: |
           cn=$(grep -c '^#EXTINF' output/cn.m3u || true)
           idx=$(grep -c '^#EXTINF' output/index.country.m3u || true)
@@ -38,6 +58,7 @@ jobs:
           fi
 
       - name: 提交并推送
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "houzhiwei071-png"
           git config user.email "houzhiwei071-png@users.noreply.github.com"
@@ -50,6 +71,7 @@ jobs:
           fi
 
       - name: 刷新 jsDelivr 缓存
+        if: steps.guard.outputs.skip != 'true'
         run: |
           curl -sL "https://purge.jsdelivr.net/gh/houzhiwei071-png/live-sources@main/output/cn.m3u" || true
           curl -sL "https://purge.jsdelivr.net/gh/houzhiwei071-png/live-sources@main/output/index.country.m3u" || true
