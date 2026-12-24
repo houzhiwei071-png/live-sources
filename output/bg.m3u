@@ -44,10 +44,6 @@ http://213.91.179.28:8000/play/a0c7
 http://213.91.179.28:8000/play/a05h
 #EXTINF:-1 tvg-id="CineStarActionBulgaria.bg@SD" tvg-logo="https://i.imgur.com/bTf7A9J.png" group-title="保加利亚",CineStar Action Bulgaria
 http://213.91.179.28:8000/play/a06b
-#EXTINF:-1 tvg-id="Cinemax2CentralEurope.hu@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Cinemax_2_%282016%29.png/960px-Cinemax_2_%282016%29.png" group-title="保加利亚",Cinemax 2 Central Europe
-http://193.33.39.108:9009/play/a024
-#EXTINF:-1 tvg-id="CinemaxCentralEurope.hu@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cinemax_2016.svg/960px-Cinemax_2016.svg.png" group-title="保加利亚",Cinemax Central Europe
-http://193.33.39.108:9023/play/a01b
 #EXTINF:-1 tvg-id="CityTV.bg@SD" tvg-logo="https://i.imgur.com/mFL452f.png" group-title="保加利亚",City TV (Bulgaria) (576p)
 https://tv.city.bg/play/tshls/citytv/index.m3u8
 #EXTINF:-1 tvg-id="CodeFashionTV.bg@SD" tvg-logo="https://i.imgur.com/mVc2g64.png" group-title="保加利亚",Code Fashion TV
@@ -68,6 +64,8 @@ https://cdn.bulgariatv.workers.dev/diemasport.m3u8
 http://213.91.179.28:8000/play/a044
 #EXTINF:-1 tvg-id="DisneyChannel.bg@SD" tvg-logo="https://i.imgur.com/UxrAiAe.png" group-title="保加利亚",Disney Channel (Bulgaria)
 http://87.120.179.187:8000/play/a010
+#EXTINF:-1 tvg-id="DisneyJunior.bg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg" group-title="保加利亚",Disney Junior
+http://edge02.cdn.omxx.net/live/bg/bg/disney/disney_junior/index.m3u8
 #EXTINF:-1 tvg-id="EKids.bg@SD" tvg-logo="" group-title="保加利亚",EKids
 http://78.108.244.134:8899/ekids
 #EXTINF:-1 tvg-id="Eurocom.bg@SD" tvg-logo="" group-title="保加利亚",Eurocom
