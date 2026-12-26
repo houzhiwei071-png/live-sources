@@ -20,13 +20,13 @@ https://restr2.bgtv.bg/agro/hls/agro.m3u8
 #EXTINF:-1 tvg-id="AnimalPlanet.bg@SD" tvg-logo="https://i.postimg.cc/pd0kmDgK/Animal-Planet-Logo-PNG12.png" group-title="保加利亚",Animal Planet
 http://213.91.179.28:8000/play/a05r
 #EXTINF:-1 tvg-id="BNT1.bg@SD" tvg-logo="https://i.imgur.com/7JU9b5j.png" group-title="保加利亚",BNT 1
-https://shift03.isp.bg/BNT1_HD/index.m3u8
+http://edge02.cdn.omxx.net/live/bg/bg/unit/bnt_1/index.m3u8
 #EXTINF:-1 tvg-id="BNT2.bg@SD" tvg-logo="https://i.imgur.com/FyTUr9Q.png" group-title="保加利亚",BNT 2
-https://shift03.isp.bg/BNT2_HD/index.m3u8
+http://edge02.cdn.omxx.net/live/bg/bg/unit/bnt_2/index.m3u8
 #EXTINF:-1 tvg-id="BNT3.bg@SD" tvg-logo="https://i.imgur.com/pPpSJ4u.png" group-title="保加利亚",BNT 3
-https://shift03.isp.bg/BNT3_HD/index.m3u8
+http://edge02.cdn.omxx.net/live/bg/bg/unit/bnt_3/index.m3u8
 #EXTINF:-1 tvg-id="BNT4.bg@SD" tvg-logo="https://i.imgur.com/Lw8b3yu.png" group-title="保加利亚",BNT 4
-https://shift03.isp.bg/BNT4_HD/index.m3u8
+http://edge02.cdn.omxx.net/live/bg/bg/unit/bnt_4/index.m3u8
 #EXTINF:-1 tvg-id="BOXTV.bg@SD" tvg-logo="https://i.imgur.com/swFzesA.png" group-title="保加利亚",BOX TV
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.3
 http://213.91.179.28:8000/play/a0an
@@ -64,7 +64,7 @@ https://cdn.bulgariatv.workers.dev/diemasport.m3u8
 http://213.91.179.28:8000/play/a044
 #EXTINF:-1 tvg-id="DisneyChannel.bg@SD" tvg-logo="https://i.imgur.com/UxrAiAe.png" group-title="保加利亚",Disney Channel (Bulgaria)
 http://87.120.179.187:8000/play/a010
-#EXTINF:-1 tvg-id="DisneyJunior.bg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg" group-title="保加利亚",Disney Junior
+#EXTINF:-1 tvg-id="DisneyJunior.bg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/e3/2024_Disney_Jr._Logo.svg" group-title="保加利亚",Disney Junior (Bulgaria)
 http://edge02.cdn.omxx.net/live/bg/bg/disney/disney_junior/index.m3u8
 #EXTINF:-1 tvg-id="EKids.bg@SD" tvg-logo="" group-title="保加利亚",EKids
 http://78.108.244.134:8899/ekids
@@ -111,7 +111,7 @@ https://cdn-eu-west-prod-ingest-infra-dacast-com.akamaized.net/df7ffb5d-c132-47c
 #EXTINF:-1 tvg-id="MagicTV.bg@SD" tvg-logo="https://i.imgur.com/n7bcrrp.png" group-title="保加利亚",Magic TV (Bulgaria)
 https://bss1.neterra.tv/magictv/magictv.m3u8
 #EXTINF:-1 tvg-id="MaxOne.bg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/7/74/Logo_of_MAXOne.png" group-title="保加利亚",Max One
-http://92.247.25.42:11175/
+http://92.247.25.42:11175
 #EXTINF:-1 tvg-id="MaxSport1.bg@SD" tvg-logo="https://i.imgur.com/0ohnpql.png" group-title="保加利亚",Max Sport 1
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36x
 http://213.91.179.28:8000/play/a0as
