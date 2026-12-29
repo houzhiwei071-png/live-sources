@@ -30,8 +30,6 @@ https://mediapackage-sky-hgtv-source.fullscreen.nz/index.m3u8
 http://en.imamhossaintv.com/live/ih3.m3u8
 #EXTINF:-1 tvg-id="JuiceTV.nz@SD" tvg-logo="https://i.imgur.com/WaaaW0w.png" group-title="新西兰",Juice TV
 https://ptvlive.kordia.net.nz/out/v1/3fc2254c865a457c8d7fbbce227a2aae/index.m3u8
-#EXTINF:-1 tvg-id="MTV80s.uk@SD" tvg-logo="https://i.imgur.com/N9e5hv5.png" group-title="新西兰",MTV 80s
-https://autopilot.catcast.tv/mobile.m3u8?channel_id=51021&token=23953fd58e1c148355affdc6dd368039&server=v2.catcast.tv
 #EXTINF:-1 tvg-id="MovieSphere.us@AU" tvg-logo="https://i.imgur.com/h1ejU90.png" group-title="新西兰",MovieSphere AU
 https://amg00353-lionsgatefilmsi-moviesphereaus-samsungau-7qzhf.amagi.tv/playlist/amg00353-lionsgatefilmsi-moviesphereaus-samsungau/playlist.m3u8
 #EXTINF:-1 tvg-id="MrBeanAnimated.uk@English" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/2/25/Mr._Bean_Animated_Series_stacked_logo.png" group-title="新西兰",Mr Bean Animated
