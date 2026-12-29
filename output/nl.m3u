@@ -23,8 +23,6 @@ https://58c04fb1d143f.streamlock.net/slob/slob/playlist.m3u8
 https://cdn.liveplustv.com/v1/live/btl-tv/master.m3u8
 #EXTINF:-1 tvg-id="BVN.nl@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/BVN_logo.svg/960px-BVN_logo.svg.png" group-title="荷兰",BVN
 http://c9851ec-rbm-hilv-fsly.cdn.redbee.live/L2/c0620faf/27ea2088.isml/.mpd
-#EXTINF:-1 tvg-id="BabyTV.uk@Netherlands" tvg-logo="https://i.imgur.com/4BDJ5FT.png" group-title="荷兰",BabyTV Netherlands
-http://edge02.cdn.omxx.net/live/nl/nl/unit/baby_tv/index.m3u8
 #EXTINF:-1 tvg-id="DanceTelevision.nl@SD" tvg-logo="https://pbs.twimg.com/profile_images/1268129322730127364/OJlQBZpS_400x400.jpg" group-title="荷兰",Dance Television
 https://m1b2.worldcast.tv/dancetelevisionone/2/dancetelevisionone.m3u8
 #EXTINF:-1 tvg-id="DeepHouseDistrict.nl@SD" tvg-logo="https://i.imgur.com/IV2Qvc0.png" group-title="荷兰",Deep House District
@@ -52,6 +50,10 @@ https://hnc-free-viewlift.amagi.tv/HNC_AUSTRALIA.m3u8
 https://streammix.alsolnet.com/hyperadio/live/playlist.m3u8
 #EXTINF:-1 tvg-id="IdeaalTV.nl@SD" tvg-logo="https://i.imgur.com/JLYQFoX.png" group-title="荷兰",Ideaal TV (480p)
 https://ms2.mx-cd.net/dtv-09/236-2051366/Ideaal_TV.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="ImamHusseinTV1Farsi.ir@HD" tvg-logo="https://live.imamhussein.tv/streamassest/images/1.png" group-title="荷兰",Imam Hussein TV1 Farsi
+http://fa.imamhossaintv.com/live/ih1.m3u8
+#EXTINF:-1 tvg-id="ImamHusseinTV2Arabic.iq@SD" tvg-logo="https://i.imgur.com/IXVSPdJ.png" group-title="荷兰",Imam Hussein TV2 Arabic
+http://ar.imamhossaintv.com/live/ih2.m3u8
 #EXTINF:-1 tvg-id="InTrouble.nl@SD" tvg-logo="https://i.imgur.com/a40chFI.png" group-title="荷兰",InTrouble
 https://amg00861-amg00861c6-stirr-us-8229.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="InWonder.nl@SD" tvg-logo="https://cdn.uc.assets.prezly.com/f12e798d-6da4-46e1-8ec5-e391d6762659/InWonder_portrait-purple.png" group-title="荷兰",InWonder
@@ -305,15 +307,3 @@ http://ms2.mx-cd.net/tv/EdeTV.smil/playlist.m3u8
 https://zfmzoetermeer.nl/live/master.m3u8
 #EXTINF:-1 tvg-id="ZO34.nl@SD" tvg-logo="https://i.imgur.com/yiihDg6.png" group-title="荷兰",ZO!34
 https://video.uitzending.tv:19360/zo34/zo34.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport2.nl@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport 2
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_2/index.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport3.nl@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport 3
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_3/index.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport4.nl@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport 4
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_4/index.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport5.nl@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport 5
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_5/index.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport6.nl@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport 6
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_6/index.m3u8
-#EXTINF:-1 tvg-id="ZiggoSport.nl@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png" group-title="荷兰",Ziggo Sport SD
-http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_1/index.m3u8
