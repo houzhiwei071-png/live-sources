@@ -166,7 +166,7 @@ https://viewhn.com/canal30/live/playlist.m3u8
 http://186.33.57.100:8000/play/a2r7/index.m3u8
 #EXTINF:-1 tvg-id="UNAHUTV.hn@SD" tvg-logo="https://i.imgur.com/GhzaYbK.png" group-title="洪都拉斯",UNAH UTV (360p)
 https://live-utv.unah.edu.hn/web/salida.m3u8
-#EXTINF:-1 tvg-id="UNETV.hn@SD" tvg-logo="https://i.imgur.com/V9Fpd3Y.png" group-title="洪都拉斯",UNE TV
+#EXTINF:-1 tvg-id="UNETV.hn@SD" tvg-logo="https://unetvhn.com/wp-content/uploads/2022/09/logo-1.png" group-title="洪都拉斯",UNE TV
 http://45.166.93.156:9999/play/a0jo/index.m3u8
 #EXTINF:-1 tvg-id="UncionTV.hn@SD" tvg-logo="https://i.imgur.com/Amf1a0C.jpeg" group-title="洪都拉斯",Uncion TV (Honduras)
 #EXTVLCOPT:http-referrer=https://multicablemas.com/
